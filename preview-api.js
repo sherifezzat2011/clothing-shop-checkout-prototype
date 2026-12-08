@@ -63,7 +63,7 @@
         id: uid(), invoiceNumber: number, barcode: number, brandName: "Magdy Tailor Shop",
         customerId: customers[index].id, customerName: customers[index].name,
         createdAtUtc: index === 0 ? iso() : iso(-index * day), expectedReadyAtUtc: iso((1 - index) * day),
-        totalAmount: 15, status, isDelivered: status === "Delivered",
+        totalAmount: 15, paymentMethod: index === 1 ? "Visa" : "Cash", status, isDelivered: status === "Delivered",
         deliveredAtUtc: status === "Delivered" ? iso(-day) : null,
         items: [{ name: "Standard hem", type: "Service", barcode: "", unitPrice: 15, quantity: 1, totalPrice: 15 }]
       };
@@ -72,7 +72,7 @@
       id: uid(), invoiceNumber: "INV-DEMO-004", barcode: "INV-DEMO-004", brandName: "Mark & Matt",
       customerId: customers[0].id, customerName: customers[0].name,
       createdAtUtc: iso(-5 * day), expectedReadyAtUtc: iso(-3 * day),
-      status: "Delivered", isDelivered: true, deliveredAtUtc: iso(-2 * day), totalAmount: 64.95,
+      status: "Delivered", isDelivered: true, deliveredAtUtc: iso(-2 * day), totalAmount: 64.95, paymentMethod: "Visa",
       items: [
         { name: "Oxford Shirt (White - M)", type: "Product", barcode: products[0].variants[0].barcode, unitPrice: 39.95, quantity: 1, totalPrice: 39.95 },
         { name: "Sleeve shortening", type: "Service", barcode: "", unitPrice: 25, quantity: 1, totalPrice: 25 }
@@ -148,6 +148,9 @@
     if (!customer || !body.items?.length || !(Date.parse(body.expectedReadyAtUtc) > Date.now())) {
       return fail("Select a customer, add items, and choose a future ready date.");
     }
+    if (body.paymentMethod !== "Cash" && body.paymentMethod !== "Visa") {
+      return fail("Choose Cash or Visa before checkout.");
+    }
     const request = new Map();
     for (const item of body.items) {
       if (!Number.isInteger(item.quantity) || item.quantity <= 0) return fail("Quantity must be greater than zero.");
@@ -175,7 +178,7 @@
     const row = {
       id: uid(), invoiceNumber: number, barcode: number,
       customerId: customer.id, customerName: customer.name, createdAtUtc: iso(),
-      expectedReadyAtUtc: body.expectedReadyAtUtc, brandName: body.brandName, items,
+      expectedReadyAtUtc: body.expectedReadyAtUtc, brandName: body.brandName, paymentMethod: body.paymentMethod, items,
       totalAmount: items.reduce((sum, item) => sum + item.totalPrice, 0),
       status: "Pending", isDelivered: false, deliveredAtUtc: null
     };
