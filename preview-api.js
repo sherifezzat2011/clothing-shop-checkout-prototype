@@ -148,8 +148,8 @@
     if (!customer || !body.items?.length || !(Date.parse(body.expectedReadyAtUtc) > Date.now())) {
       return fail("Select a customer, add items, and choose a future ready date.");
     }
-    if (body.paymentMethod !== "Cash" && body.paymentMethod !== "Visa") {
-      return fail("Choose Cash or Visa before checkout.");
+    if (!["Cash", "Visa", "Master card", "Debit card"].includes(body.paymentMethod)) {
+      return fail("Choose a payment method before checkout.");
     }
     const request = new Map();
     for (const item of body.items) {

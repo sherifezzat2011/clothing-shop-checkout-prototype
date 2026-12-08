@@ -14,4 +14,4 @@ Open POS, start a shift, search for Avery, and scan `200000001001`. Add one unit
 | --- | --- | --- |
 | Customer details and invoice history | The eye icon in Customers → Actions opens contact details, notes, invoices, product and service lines, and receipts. | Demo only. Pending implementation in the main application. |
 | Sales report | Reports opens on Today. Choose an inclusive date range to list invoices and see invoice count, subtotal, GST, and total sales. It filters by invoice creation date in the device's time zone. | Demo only. Pending implementation in the main application. |
-| Invoice payment methods | POS records Cash or Visa per invoice. Reports combines the payment method and date filters and recalculates totals. | Demo only. Pending implementation in the main application. |
+| Invoice payment methods | POS records Cash, Visa card, Master card, or Debit card per invoice. Reports combines the payment method and date filters and recalculates totals. | Demo only. Pending implementation in the main application. |
