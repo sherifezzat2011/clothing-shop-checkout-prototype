@@ -42,7 +42,7 @@
         id: uid(), color, size, quantity, barcode, priceOverride: null
       }))
     }));
-    const customers = ["Avery Morgan", "Jordan Ellis", "Casey Brooks"].map((name, index) => ({
+    const customers = ["Avery Morgan", "Jordan Ellis", "Casey Brooks", "Jamie Patel"].map((name, index) => ({
       id: uid(), name, phone: "+1416555010" + (index + 1), email: name.toLowerCase().replace(" ", ".") + "@example.com",
       address: (101 + index) + " Demo Lane, Toronto", notes: "Fictional customer", isActive: true, createdAtUtc: iso()
     }));
@@ -68,6 +68,16 @@
         items: [{ name: "Standard hem", type: "Service", barcode: "", unitPrice: 15, quantity: 1, totalPrice: 15 }]
       };
     });
+    invoices.push({
+      id: uid(), invoiceNumber: "INV-DEMO-004", barcode: "INV-DEMO-004", brandName: "Mark & Matt",
+      customerId: customers[0].id, customerName: customers[0].name,
+      createdAtUtc: iso(-5 * day), expectedReadyAtUtc: iso(-3 * day),
+      status: "Delivered", isDelivered: true, deliveredAtUtc: iso(-2 * day), totalAmount: 64.95,
+      items: [
+        { name: "Oxford Shirt (White - M)", type: "Product", barcode: products[0].variants[0].barcode, unitPrice: 39.95, quantity: 1, totalPrice: 39.95 },
+        { name: "Sleeve shortening", type: "Service", barcode: "", unitPrice: 25, quantity: 1, totalPrice: 25 }
+      ]
+    });
     const users = [
       { id: adminId, username: "demoadmin", role: "Admin" },
       { id: cashierId, username: "democashier", role: "Cashier" }
@@ -76,11 +86,12 @@
       id: uid(), userId: cashierId, employeeName: "democashier",
       startTimeUtc: iso(-day), endTimeUtc: iso(-day + 14400000), durationMinutes: 240
     }];
-    return { categories, products, customers, services, invoices, users, shifts, sequence: 4, barcodeSequence: 200000001020 };
+    return { categories, products, customers, services, invoices, users, shifts, sequence: 5, barcodeSequence: 200000001020 };
   }
 
   let data = JSON.parse(sessionStorage.getItem(prefix) || "null") || seed();
   function save() { sessionStorage.setItem(prefix, JSON.stringify(data)); }
+  save();
 
   function tokens(user) {
     const payload = escapeToken({
@@ -276,6 +287,13 @@
     }
     if (area === "customers") {
       if (method === "GET") {
+        if (action === "history") {
+          const customer = find(data.customers, id);
+          if (!customer) return missing("Customer");
+          const invoices = data.invoices.filter(invoice => invoice.customerId === customer.id)
+            .sort((first, second) => Date.parse(second.createdAtUtc) - Date.parse(first.createdAtUtc));
+          return ok({ customer, invoices });
+        }
         if (id === "phone") {
           const row = data.customers.find(customer => customer.phone === formatPhone(action));
           return row ? ok(row) : missing("Customer");

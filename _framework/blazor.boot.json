@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ClothingShop.Client",
   "resources": {
-    "hash": "sha256-xd1QFailEQc8k593PTdPxUfIz6pcCcQQl/Iy7oAvtgI=",
+    "hash": "sha256-c8MdvOKT33B9OlSjF+XyE1JGVLBggCetAOGfJ4h91tM=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-6mDkQm8wcqsePLieS1uDjmZJGTlxyzuaoKrjt7Rlztk="
     },
@@ -18,7 +18,7 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "ClothingShop.Client.wasm": "sha256-PzNI7t5TtIYSSIWiVi6IZtJfhiqO+Rn3rSLQrbe7ls4=",
+      "ClothingShop.Client.wasm": "sha256-XjdR9D7EVXzJ7Z3E14UOv9uRbu+SDbvdBXhlB7cJI6Y=",
       "ClothingShop.Shared.wasm": "sha256-52y7O8PVP52K8+ruy531x5iKiYSLj5N8WYyStpfpe4k=",
       "Microsoft.AspNetCore.Authorization.wasm": "sha256-OUenBX29qIyHM+b6LzRCaWsyEANl3zZvtAmUoE9YhAs=",
       "Microsoft.AspNetCore.Components.Authorization.wasm": "sha256-ZzDzXW6mk6fpB6lnzW2/OJz575Wu9sKijPhMmcjPO1s=",
