@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ClothingShop.Client",
   "resources": {
-    "hash": "sha256-ojVkPugWJP7toDZNGcNBXXXtyGkA17BhM3bQlaLYAUs=",
+    "hash": "sha256-rVhHDeVwLSxT+uf8bYw7hUmSq+dm3cx7luSnyPiie2M=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-6mDkQm8wcqsePLieS1uDjmZJGTlxyzuaoKrjt7Rlztk="
     },
@@ -18,7 +18,7 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "ClothingShop.Client.wasm": "sha256-rff7ytIFTg2u82ljzoyYzpV1L5WZqFruZtKfBI2uGFw=",
+      "ClothingShop.Client.wasm": "sha256-8sehi++Dt6iDFkn8khOPqA8Gx4eXoPW2WFDrtKdybr8=",
       "ClothingShop.Shared.wasm": "sha256-QCEAanpn/UFnenF3Q/NpCPK9n+am782Vgn6FUIm7mVo=",
       "Microsoft.AspNetCore.Authorization.wasm": "sha256-OUenBX29qIyHM+b6LzRCaWsyEANl3zZvtAmUoE9YhAs=",
       "Microsoft.AspNetCore.Components.Authorization.wasm": "sha256-ZzDzXW6mk6fpB6lnzW2/OJz575Wu9sKijPhMmcjPO1s=",
@@ -52,7 +52,7 @@
       "System.Console.wasm": "sha256-HwOZaq5ouqYerI8BF5LtY4tHiJgNqIGrYBZutz/40D8=",
       "System.Diagnostics.DiagnosticSource.wasm": "sha256-b08P1klHGA8jIlnscOpBiFOdQCHOtGcNE+7svdt8JzQ=",
       "System.Linq.Expressions.wasm": "sha256-fQA0Ukaj2hy8wUKP4KfNNSz0kn7pfdLYFeE3dHgJxw0=",
-      "System.Linq.wasm": "sha256-8CLJ/Je1T1eBPWpXQQRtWqfNV1Qu+J6OMeaTHF2cFjw=",
+      "System.Linq.wasm": "sha256-KnDN1jWUdH1Trt2D82TdqBnFxmCVHNs85ANZiqSq6vU=",
       "System.Memory.wasm": "sha256-1WcyKuwxmZPCkmeI42L5lM+SOBfy54FTwc1/DefdaBU=",
       "System.Net.Http.Json.wasm": "sha256-M3RqQBud8AJD9+WemOHagjWgPZTzO3Y12y8PbsxN2Go=",
       "System.Net.Http.wasm": "sha256-YRlqsZyntYgYWJNf7wtROusxyDsECIaFMHf/1ZxmXFk=",

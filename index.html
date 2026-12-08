@@ -21,6 +21,11 @@
     <style>
         .demo-ribbon{position:fixed;z-index:1100;right:1rem;bottom:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;padding:.45rem .6rem .45rem .8rem;border:1px solid #dfd1ed;border-radius:8px;background:#fff;color:#532880;box-shadow:0 4px 18px #33204425;font:600 14px Ubuntu,system-ui,sans-serif}
         .demo-ribbon button{padding:.3rem .6rem;border:1px solid #a786cd;border-radius:4px;background:#f5edff;color:inherit;font:inherit}
+        .report-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:.9rem}
+        .report-toolbar>div{flex:1 1 10rem;min-width:0}
+        .report-toolbar .form-control,.report-toolbar .form-select,.report-toolbar .btn{min-height:44px;margin:0}
+        .report-toolbar .form-label{display:block;margin-bottom:.35rem}
+        .nav-pills .nav-link{border:1px solid #dec9ef}
         @media print{.demo-ribbon{display:none}}
     </style>
 </head>
@@ -94,7 +99,7 @@
             }
         }
     </script>
-    <script src="preview-api.js?v=payment-choices"></script>
+    <script src="preview-api.js?v=report-dashboard"></script>
     <script src="_framework/blazor.webassembly.js"></script>
 
 </body>

@@ -148,7 +148,7 @@
     if (!customer || !body.items?.length || !(Date.parse(body.expectedReadyAtUtc) > Date.now())) {
       return fail("Select a customer, add items, and choose a future ready date.");
     }
-    if (!["Cash", "Visa", "Master card", "Debit card"].includes(body.paymentMethod)) {
+    if (!["Cash", "Visa", "Master card", "Debit card", "Estimated price"].includes(body.paymentMethod)) {
       return fail("Choose a payment method before checkout.");
     }
     const request = new Map();
@@ -159,7 +159,7 @@
       }
     }
     const stockChanges = [];
-    for (const [variantId, quantity] of request) {
+    for (const [variantId, quantity] of body.paymentMethod === "Estimated price" ? [] : request) {
       const product = data.products.find(item => item.variants.some(variant => variant.id === variantId));
       const variant = product?.variants.find(item => item.id === variantId);
       if (!product?.isActive || !variant || variant.quantity < quantity) {
@@ -206,6 +206,28 @@
       }
       const user = find(data.users, String(body.refreshToken || "").replace(/^demo-/, ""));
       return user ? tokens(user) : fail("Demo session expired.", 401);
+    }
+    if (area === "reports" && method === "GET") {
+      if (id === "stock") {
+        return json(data.products.flatMap(product => product.variants.map(variant => ({ ...variant, name: product.name }))));
+      }
+      if (id === "customers") {
+        const purchases = new Map();
+        for (const invoice of data.invoices) {
+          if (invoice.paymentMethod === "Estimated price") continue;
+          const totals = purchases.get(invoice.customerId) || { orders: 0, cents: 0 };
+          const subtotal = Math.round(invoice.totalAmount * 100);
+          const gst = subtotal / 20;
+          const tax = subtotal % 20 === 10 ? 2 * Math.round(gst / 2) : Math.round(gst);
+          totals.orders++;
+          totals.cents += subtotal + tax;
+          purchases.set(invoice.customerId, totals);
+        }
+        return json(data.customers.map(customer => ({
+          id: customer.id, name: customer.name || "Unnamed customer", phone: customer.phone,
+          orders: purchases.get(customer.id)?.orders ?? 0, total: (purchases.get(customer.id)?.cents ?? 0) / 100
+        })));
+      }
     }
     if (area === "roles") return json(roles);
     if (area === "users") {
