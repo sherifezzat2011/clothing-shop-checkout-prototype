@@ -154,7 +154,10 @@
             " in stock. Requested: " + quantity + ". No stock was deducted."
           : "The selected product variant is unavailable.");
       }
-      stockChanges.push([variant, quantity]);
+      stockChanges.push({
+        variant, name: product.name, color: variant.color, size: variant.size,
+        sold: quantity, before: variant.quantity, remaining: variant.quantity - quantity
+      });
     }
     const items = body.items.map(item => ({ ...item, barcode: item.barcode || "", totalPrice: item.unitPrice * item.quantity }));
     const number = "INV-DEMO-" + String(data.sequence++).padStart(3, "0");
@@ -165,10 +168,14 @@
       totalAmount: items.reduce((sum, item) => sum + item.totalPrice, 0),
       status: "Pending", isDelivered: false, deliveredAtUtc: null
     };
-    for (const [variant, quantity] of stockChanges) variant.quantity -= quantity;
+    for (const change of stockChanges) change.variant.quantity = change.remaining;
     data.invoices.unshift(row);
     save();
-    return ok(row.id);
+    return ok({
+      invoiceId: row.id, invoiceNumber: row.invoiceNumber,
+      stockChanges: stockChanges.map(({ name, color, size, sold, before, remaining }) =>
+        ({ name, color, size, sold, before, remaining }))
+    });
   }
 
   async function handle(url, request) {

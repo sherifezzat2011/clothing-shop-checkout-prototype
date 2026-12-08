@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "ClothingShop.Client",
   "resources": {
-    "hash": "sha256-rjd+uou0zdI4Nhs9CzcKhexCL5zL5eiV4BYbg4/cVDg=",
+    "hash": "sha256-VS8cBRfHF1sqqGcfN4UGyECyStxNUE3rLhvUZ7lguFs=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-6mDkQm8wcqsePLieS1uDjmZJGTlxyzuaoKrjt7Rlztk="
     },
@@ -18,7 +18,7 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "ClothingShop.Client.wasm": "sha256-BPY2h/f3LLPxw24hQpeALIEXpYwcrw4dXaOgMhXO0eY=",
+      "ClothingShop.Client.wasm": "sha256-rA6pQ1J8NZH2ocY5VXr3ZBWJe2HxKTtXDXRRsFHAMNI=",
       "ClothingShop.Shared.wasm": "sha256-52y7O8PVP52K8+ruy531x5iKiYSLj5N8WYyStpfpe4k=",
       "Microsoft.AspNetCore.Authorization.wasm": "sha256-OUenBX29qIyHM+b6LzRCaWsyEANl3zZvtAmUoE9YhAs=",
       "Microsoft.AspNetCore.Components.Authorization.wasm": "sha256-ZzDzXW6mk6fpB6lnzW2/OJz575Wu9sKijPhMmcjPO1s=",
@@ -58,11 +58,11 @@
       "System.Net.Http.wasm": "sha256-YRlqsZyntYgYWJNf7wtROusxyDsECIaFMHf/1ZxmXFk=",
       "System.Net.Primitives.wasm": "sha256-eEOF3dPHnNB3kVwKwCFlcXhaEE96joVLSF+fw0QB5uA=",
       "System.ObjectModel.wasm": "sha256-2T26EMYvaaejbUVg85+0ozXGdglr2OdeZX4f46CxCUo=",
-      "System.Private.CoreLib.wasm": "sha256-1+mW7olqEWuX70Ccrcd350Sp9njpvDAk3i9YIpbdxBY=",
+      "System.Private.CoreLib.wasm": "sha256-Kn53kcRTiKcH87FVnU5nAp9ovc0n//qXNBdzrxuXoog=",
       "System.Private.Uri.wasm": "sha256-i+8NXeopbiZwbmEMHuPRy+96+qNSeVuTprfp+GMYwR4=",
       "System.Runtime.InteropServices.JavaScript.wasm": "sha256-BTkEcVwZ4+PTGKBO08lXTIAsI4VZToKeGX1gbRSc478=",
       "System.Runtime.Serialization.Primitives.wasm": "sha256-9BEqOhOzS2EeHUEaZy8o3BWEBh1tCWgHqAKPEGROo9I=",
-      "System.Runtime.wasm": "sha256-XS30vKz1TzGPKMm8BKBvj0wdeNXzNRTKK+mlpKSSoAo=",
+      "System.Runtime.wasm": "sha256-vaznNzqHurNtfuYEEzzTlffhze4wVq3xM07QurS1a/c=",
       "System.Security.Claims.wasm": "sha256-0WBES5i+S4vBqjr60Uz/l/Nmm/+sqqrZ0g6fHisa35g=",
       "System.Text.Encodings.Web.wasm": "sha256-+P3KBALXv8WxZkQg1rmABpm022okENkS5pv/MgEWWK8=",
       "System.Text.Json.wasm": "sha256-/6A0S91MlOfZAMdM08cG0S5LP2bJ6NEoGcB+AYFQjDY=",
