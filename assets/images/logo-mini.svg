@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 700 140"
+     width="700"
+     height="140">
+
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#DA8CFF"/>
+      <stop offset="100%" style="stop-color:#9A55FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Suit Icon -->
+  <g transform="translate(20,20) scale(1.2)">
+    <path d="M40 10 L60 40 L40 120 L20 40 Z"
+          fill="url(#grad1)"/>
+
+    <path d="M20 40 L40 60 L60 40"
+          fill="#fff"/>
+
+    <!-- Bow -->
+    <path d="M32 45 L40 52 L32 60 Z" fill="#9A55FF"/>
+    <path d="M48 45 L40 52 L48 60 Z" fill="#9A55FF"/>
+  </g>
+
+  <!-- Text -->
+  <text x="140"
+        y="70"
+        font-size="42"
+        font-weight="bold"
+        fill="url(#grad1)"
+        font-family="Arial, sans-serif">
+    beshoMagdy
+  </text>
+
+  <text x="140"
+        y="105"
+        font-size="22"
+        letter-spacing="4"
+        fill="#9A55FF"
+        font-family="Arial, sans-serif">
+    TAILOR SHOP
+  </text>
+
+  <!-- Line -->
+  <path d="M140 115 Q350 140 600 120"
+        stroke="url(#grad1)"
+        stroke-width="3"
+        fill="none"/>
+
+  <!-- Needle -->
+  <path d="M600 120 L650 90"
+        stroke="#9A55FF"
+        stroke-width="3"/>
+
+  <circle cx="650" cy="90" r="5" fill="#9A55FF"/>
+
+</svg>

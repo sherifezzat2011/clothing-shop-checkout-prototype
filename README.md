@@ -1,7 +1,9 @@
-# Clothing Shop checkout prototype
+# Clothing Shop full client demo
 
-This static client preview reuses the POS layout and theme to demonstrate stock deduction and insufficient-stock checks. It uses fictional records in memory. It has no backend, login, or production connection.
+The GitHub Pages site runs the Clothing Shop Blazor client with a browser-only demonstration API. No production service, database, or credentials are used. Login and records are fictional. Changes are scoped to the browser tab session. Use **Reset demo** to restore the sample data.
 
-Open the GitHub Pages preview, select the demo customer, and scan the sample Oxford Shirt. Add two units to the cart and check out. Stock changes from 5 to 3. Open Products to verify the new count, or add a fictional item and scan it in POS. Attempting to buy more than is in stock leaves the invoice and stock unchanged.
+- Admin login: `demoadmin`
+- Cashier login: `democashier`
+- Demo password and supervisor code: `DemoShop2026`
 
-For a local preview, serve this directory with any static web server.
+Open POS, start a shift, search for Avery, and scan `200000001001`. Add one unit and check out. Open Products to see the revised stock. Try barcode `200000001004` to demonstrate an out-of-stock rejection. Invoice Lookup has samples in Pending, Ready, and Delivered states.

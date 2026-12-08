@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Opening the demo</title>
+<script>
+const base = "/clothing-shop-checkout-prototype/";
+const path = location.pathname.startsWith(base) ? location.pathname.slice(base.length) : "";
+location.replace(base + (path ? "?previewRoute=" + encodeURIComponent(path + location.search + location.hash) : ""));
+</script>
+<p><a href="/clothing-shop-checkout-prototype/">Open the demo</a></p>
+</html>
