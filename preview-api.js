@@ -90,6 +90,29 @@
   }
 
   let data = JSON.parse(sessionStorage.getItem(prefix) || "null") || seed();
+  // Add ranking examples once per demo session, including sessions from older builds.
+  if (!data.customerRankingExamplesAdded) {
+    const examples = [
+      ["Jordan Ellis", "4165550102", [10, 10, 10, 10], "Button and seam repair"],
+      ["Casey Brooks", "4165550103", [250], "Suit fitting and alterations"]
+    ];
+    for (const [name, phoneSuffix, amounts, service] of examples) {
+      const customer = data.customers.find(row => row.phone.endsWith(phoneSuffix) && row.name === name);
+      if (!customer) continue;
+      amounts.forEach((amount, index) => {
+        const number = "INV-RANK-" + phoneSuffix.slice(-2) + "-" + (index + 1);
+        data.invoices.push({
+          id: uid(), invoiceNumber: number, barcode: number, customerId: customer.id,
+          customerName: customer.name, brandName: "Magdy Tailor Shop", paymentMethod: "Cash",
+          createdAtUtc: iso(-(index + 10) * day), expectedReadyAtUtc: iso(-(index + 8) * day),
+          deliveredAtUtc: iso(-(index + 7) * day), status: "Delivered", isDelivered: true,
+          totalAmount: amount,
+          items: [{ name: service, type: "Service", barcode: "", unitPrice: amount, quantity: 1, totalPrice: amount }]
+        });
+      });
+    }
+    data.customerRankingExamplesAdded = true;
+  }
   function save() { sessionStorage.setItem(prefix, JSON.stringify(data)); }
   save();
 
