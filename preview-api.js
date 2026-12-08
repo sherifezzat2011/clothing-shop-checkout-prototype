@@ -62,7 +62,7 @@
       return {
         id: uid(), invoiceNumber: number, barcode: number, brandName: "Magdy Tailor Shop",
         customerId: customers[index].id, customerName: customers[index].name,
-        createdAtUtc: iso(-(index + 1) * day), expectedReadyAtUtc: iso((1 - index) * day),
+        createdAtUtc: index === 0 ? iso() : iso(-index * day), expectedReadyAtUtc: iso((1 - index) * day),
         totalAmount: 15, status, isDelivered: status === "Delivered",
         deliveredAtUtc: status === "Delivered" ? iso(-day) : null,
         items: [{ name: "Standard hem", type: "Service", barcode: "", unitPrice: 15, quantity: 1, totalPrice: 15 }]

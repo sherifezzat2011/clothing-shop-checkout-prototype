@@ -7,3 +7,10 @@ The GitHub Pages site runs the Clothing Shop Blazor client with a browser-only d
 - Demo password and supervisor code: `DemoShop2026`
 
 Open POS, start a shift, search for Avery, and scan `200000001001`. Add one unit and check out. Open Products to see the revised stock. Try barcode `200000001004` to demonstrate an out-of-stock rejection. Invoice Lookup has samples in Pending, Ready, and Delivered states.
+
+## Demo features pending implementation in the main application
+
+| Feature | Demo behavior | Implementation status |
+| --- | --- | --- |
+| Customer details and invoice history | The eye icon in Customers → Actions opens contact details, notes, invoices, product and service lines, and receipts. | Demo only. Pending implementation in the main application. |
+| Sales report | Reports opens on Today. Choose an inclusive date range to list invoices and see invoice count, subtotal, GST, and total sales. It filters by invoice creation date in the device's time zone. | Demo only. Pending implementation in the main application. |
