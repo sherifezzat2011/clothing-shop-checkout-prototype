@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailor System | Checkout Prototype</title>
+  <link rel="stylesheet" href="./assets/css/demo_1/style.css">
+  <link rel="stylesheet" href="./prototype.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body>
+  <div class="container-scroller">
+    <header class="navbar default-layout-navbar fixed-top d-flex flex-row">
+      <div class="navbar-brand-wrapper d-flex align-items-center px-4">
+        <a href="#pos" class="brand-link" aria-label="Point of Sale"><img src="./assets/images/logo.svg" alt="Tailor System"></a>
+      </div>
+      <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end px-4">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="reset">Reset demo</button>
+      </div>
+    </header>
+    <div class="container-fluid page-body-wrapper">
+      <nav class="sidebar sidebar-offcanvas" aria-label="Prototype screens">
+        <ul class="nav">
+          <li class="nav-item nav-profile"><div class="nav-link demo-profile"><div class="avatar" aria-hidden="true">DC</div><div><strong>Demo Cashier</strong><div class="text-muted small">Clothing Shop</div></div></div></li>
+          <li class="nav-item"><a class="nav-link" href="#pos" data-tab="pos"><span class="menu-title">POS</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#products" data-tab="products"><span class="menu-title">Products</span></a></li>
+        </ul>
+      </nav>
+      <main class="main-panel">
+        <div class="content-wrapper">
+          <div class="alert alert-info prototype-note"><strong>Client prototype.</strong> Use the sample product or add your own in Products. Complete a checkout to see the stock change. All records are fictional and reset on reload.</div>
+          <section id="pos" aria-labelledby="pos-title">
+            <h3 id="pos-title" class="mb-4">Point of Sale (POS)</h3>
+            <div class="alert alert-success shift-banner"><span>Shift running since <strong id="shift-time"></strong></span></div>
+            <div class="card shadow p-4 mb-4">
+              <h5 class="mb-3">Customer &amp; Scan</h5>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="customer" class="form-label">Search</label>
+                  <input id="customer" class="form-control" placeholder="Enter phone or name..." autocomplete="off">
+                  <button type="button" class="btn btn-link hint" id="sample-customer">Use Avery Morgan · 416-555-0101</button>
+                  <div id="customer-result" class="mt-2" aria-live="polite"></div>
+                </div>
+                <div class="col-md-6">
+                  <form id="scan-form">
+                    <label for="barcode" class="form-label">Barcode</label>
+                    <div class="input-group"><input id="barcode" class="form-control" placeholder="Scan barcode..." inputmode="numeric" required><button class="btn btn-primary" type="submit">Scan</button></div>
+                  </form>
+                  <button type="button" class="btn btn-link hint" id="sample-barcode">Scan Oxford Shirt · 200000001001</button>
+                </div>
+              </div>
+              <p id="scan-error" class="text-danger mb-0" role="alert"></p>
+            </div>
+            <div id="scanned" class="card shadow p-4 mb-4" hidden></div>
+            <div class="card shadow p-4 mb-4">
+              <h5 class="mb-3">Add Service</h5>
+              <form id="service-form" class="row gx-3 gy-2 align-items-end">
+                <div class="col-md-6"><label class="form-label" for="service">Service</label><select id="service" class="form-select" required><option value="">Select service</option><option value="hem">Standard hem · $15.00</option><option value="sleeve">Sleeve shortening · $25.00</option></select></div>
+                <div class="col-md-3"><label class="form-label" for="service-qty">Quantity</label><input id="service-qty" class="form-control" type="number" value="1" min="1" max="99" required></div>
+                <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">Add Service</button></div>
+              </form>
+            </div>
+            <div class="card shadow p-4">
+              <h5>Invoice</h5>
+              <p class="mb-3">Customer <strong id="invoice-customer"></strong></p>
+              <form id="checkout-form">
+                <div class="mb-3"><label class="form-label" for="brand">Receipt Brand</label><select class="form-select compact" id="brand"><option>Magdy Tailor Shop</option><option>Mark &amp; Matt</option></select></div>
+                <p id="cart-empty" class="text-muted">No items added</p>
+                <div id="cart-table" class="table-responsive" hidden><table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Qty</th><th scope="col">Price</th><th scope="col">Total</th><th scope="col"><span class="visually-hidden">Remove</span></th></tr></thead><tbody id="cart"></tbody></table></div>
+                <div class="mb-3"><label class="form-label" for="ready">Expected Ready Date &amp; Time</label><input id="ready" type="datetime-local" class="form-control compact" required></div>
+                <div class="totals"><div>Subtotal <b id="subtotal"></b></div><div>GST (5%) <b id="tax"></b></div><h4>Total <b id="total"></b></h4></div>
+                <button id="checkout" class="btn btn-success w-100 mt-3" type="submit">Checkout</button>
+              </form>
+              <div id="checkout-message" role="status" aria-live="polite"></div>
+            </div>
+          </section>
+          <section id="products" aria-labelledby="products-title" hidden>
+            <h3 id="products-title" class="mb-4">Products</h3>
+            <div class="card shadow p-4 mb-4">
+              <h5 class="mb-3">Add Product</h5>
+              <form id="product-form" class="row gx-3 gy-3 align-items-end">
+                <div class="col-md-6"><label for="product-name" class="form-label">Product name</label><input id="product-name" class="form-control" maxlength="60" required></div>
+                <div class="col-md-6"><label for="product-barcode" class="form-label">Barcode</label><input id="product-barcode" class="form-control" inputmode="numeric" pattern="[0-9]{4,18}" required></div>
+                <div class="col-md-3"><label for="color" class="form-label">Color</label><input id="color" class="form-control" maxlength="24" required></div>
+                <div class="col-md-3"><label for="size" class="form-label">Size</label><input id="size" class="form-control" maxlength="16" required></div>
+                <div class="col-md-3"><label for="price" class="form-label">Base price ($)</label><input id="price" class="form-control" type="number" min="0.01" max="9999" step="0.01" required></div>
+                <div class="col-md-3"><label for="stock" class="form-label">Stock quantity</label><input id="stock" class="form-control" type="number" min="0" max="9999" required></div>
+                <div class="col-12"><button class="btn btn-success" type="submit">Add Product</button></div>
+              </form>
+              <div id="product-message" class="mt-2" role="status"></div>
+            </div>
+            <div class="card shadow p-4">
+              <h5 class="mb-3">Product Stock</h5>
+              <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Name</th><th scope="col">Color</th><th scope="col">Size</th><th scope="col">Barcode</th><th scope="col">Stock</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead><tbody id="inventory"></tbody></table></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
